@@ -1,0 +1,77 @@
+# Виртуальные окружения Python
+.venv/
+venv/
+env/
+.env
+
+# Кэш и байт‑код Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Файлы дистрибутивов и сборки
+dist/
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Покрытие кода и тесты
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Локальные настройки и конфиги
+.env
+config/local.yaml
+
+# Файлы IDE и редакторов
+.idea/
+.vscode/
+*.sublime-workspace
+
+# Система контроля версий
+.git/
+.gitignore
+
+# Логи и временные файлы
+*.log
+*.tmp
+
+# Документация и артефакты разработки
+docs/_build/
+target/
+
+# Файлы ОС
+.DS_Store
+Thumbs.db
+
+# Дополнительные артефакты Python
+__pypackages__/
+.python-version
+.venv.bak/
+env.bak/

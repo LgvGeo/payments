@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  app_api:
+    build: .
+    command: >
+      sh -c "
+        alembic upgrade head &&
+        uvicorn app.api.start_web:app --host 0.0.0.0 --port 8000
+      "
+    env_file: 
+      - ./.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./app/db/migrations/versions:/opt/app/db/migrations/versions:rw
+    depends_on:
+      - db
+    expose:
+      - 8000
+  app_producer:
+    build: .
+    entrypoint: [ "python", "app/producer/start_producer.py" ]
+    env_file: 
+      - ./.env
+    depends_on:
+      db:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+    restart: always
+  app_consumer:
+    build: .
+    entrypoint: [ "python", "app/consumer/start_consumer.py" ]
+    env_file: 
+      - ./.env
+    depends_on:
+      db:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+    restart: always
+  db:
+    image: postgres:18.3-alpine3.23
+    env_file: 
+      - ./.env
+    ports:
+      - 127.0.0.1:5432:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/:rw
+    expose:
+      - 5432
+  rabbitmq:
+    image: rabbitmq:3-management
+    env_file: 
+      - ./.env
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 60s
+      retries: 20
+      start_period: 60s
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    expose:
+      - 5672
+      - 15672
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
